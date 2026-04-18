@@ -1,0 +1,111 @@
+# portals.yml — Discovery source configuration for leads-ops
+# Copy this file to portals.yml and customise for your ICP.
+# Sources run in the order listed — put your highest-signal sources first.
+
+# Keywords used to filter results across all sources.
+# Be specific: "LLM inference" beats "AI"
+icp_keywords:
+  - "AI"
+  - "LLM"
+  - "developer tools"
+  - "B2B SaaS"
+
+sources:
+
+  # ── RSS feeds — free web crawl, no auth ──────────────────────────────────
+  rss:
+    enabled: true
+    days_back: 14
+    # Fetches RSS/Atom feeds and filters by icp_keywords.
+    # Each feed = one HTTP request. Zero cost, zero auth, no rate limits.
+    # Best feeds for B2B prospecting:
+    feeds:
+      - name: TechCrunch
+        url: https://techcrunch.com/feed/
+        # Funding announcements, product launches, startup news
+      - name: VentureBeat
+        url: https://venturebeat.com/feed/
+        # AI/ML focus, enterprise tech
+      - name: The Register
+        url: https://www.theregister.com/headlines.atom
+        # Enterprise/developer tech
+      - name: SaaStr
+        url: https://www.saastr.com/feed/
+        # B2B SaaS specific
+    # Add more RSS feeds here — any site with a /feed or /rss URL works.
+    # Examples:
+    #   - name: Hacker News (top stories)
+    #     url: https://news.ycombinator.com/rss
+    #   - name: TechCrunch Startups
+    #     url: https://techcrunch.com/category/startups/feed/
+    #   - name: ProductHunt Daily
+    #     url: https://www.producthunt.com/feed
+
+  # ── Serper + LinkedIn — Google search on LinkedIn company pages ──────────
+  serper_linkedin:
+    enabled: false
+    # Uses Serper to run site:linkedin.com/company searches.
+    # Generates one query per icp_keyword above — e.g.:
+    #   site:linkedin.com/company "developer tools"
+    #   site:linkedin.com/company "LLM"
+    # Results are LinkedIn company page URLs — Claude scrapes them during evaluate.
+    #
+    # Requires Serper API key (same key as serper below, or set separately):
+    api_key: ""  # leave empty to use sources.serper.api_key
+    results_per_query: 10
+
+  # ── Serper — general Google search (2,500 free queries/month) ───────────
+  serper:
+    enabled: false
+    # Sign up at https://serper.dev — no credit card required
+    # 2,500 free queries/month total across serper_linkedin + serper.
+    api_key: ""  # paste your free key here
+
+    queries:
+      - 'site:techcrunch.com "raises" OR "funding" 2025'
+      - '"Series A" OR "Series B" 2025 startup developer tools'
+      - '"just launched" OR "now available" 2025 AI B2B'
+    # Tip: keep queries broad — Claude filters by ICP during evaluation.
+
+    results_per_query: 10
+
+  # ── Y Combinator (api.ycombinator.com — free, no auth) ───────────────────
+  ycombinator:
+    enabled: true
+    batches:
+      - "W25"
+      - "S24"
+      # Full list: W25, S24, W24, S23, W23, S22, W22, ...
+
+    industries: []
+      # Leave empty to use icp_keywords above for filtering.
+      # Exact YC industry strings: "B2B", "Artificial Intelligence",
+      # "Developer Tools", "Fintech", "Healthcare", "SaaS"
+
+    is_hiring: false
+      # true = only companies with the isHiring badge (actively hiring = growing)
+
+  # ── Product Hunt (GraphQL API — free token required) ─────────────────────
+  producthunt:
+    enabled: false
+    days_back: 7
+    # Signal: companies that just launched are in growth mode.
+    # Free developer token (~2 min): https://api.producthunt.com/v2/oauth/applications
+    api_token: ""
+
+  # ── Hacker News (Algolia API — free, no auth) ─────────────────────────────
+  hackernews:
+    hiring:
+      enabled: true
+      # Monthly "Ask HN: Who is hiring" thread — companies actively growing.
+
+    show_hn:
+      enabled: false
+      days_back: 60
+      # "Show HN" product launches. Disable if using Product Hunt (overlap).
+
+# Direct company URLs or names to always add to pipeline on every scan.
+direct_urls: []
+# Examples:
+#   - https://www.somecompany.com
+#   - https://github.com/someorg

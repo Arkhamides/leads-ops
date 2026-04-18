@@ -1,0 +1,13 @@
+{
+  "name": "leads-ops",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AI sales prospecting pipeline — no paid APIs required",
+  "scripts": {
+    "scan": "node scan.mjs",
+    "merge": "node merge-tracker.mjs"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+output/
+batch/tracker-additions/*.tsv
+.env
+*.local
+config/keys.yml
+config/profile.yml
+package-lock.json

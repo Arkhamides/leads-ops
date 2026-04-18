@@ -1,0 +1,89 @@
+# config/profile.yml — Your sales profile
+# Copy this file to profile.yml and fill in your details.
+# This is YOUR data layer — it will never be overwritten by system updates.
+
+# ── Your product / service ──────────────────────────────────────────────────
+product:
+  name: "Your Product Name"
+  one_liner: "We help [target persona] do [outcome] without [pain]."
+  website: "https://yourproduct.com"
+
+  # 2-3 bullet proof points / case studies you can reference in outreach
+  proof_points:
+    - "Helped Acme Corp reduce X by 40% in 3 months"
+    - "Used by 50+ teams at Series A–B companies"
+
+  # What you are NOT — useful for outreach tone calibration
+  not:
+    - "Not an agency, not a platform you have to learn"
+
+# ── Ideal Customer Profile (ICP) ────────────────────────────────────────────
+icp:
+  industries:
+    - "SaaS"
+    - "AI / ML"
+    - "Developer Tools"
+    - "FinTech"
+
+  company_size:
+    min_employees: 10
+    max_employees: 500
+
+  funding_stages:
+    - "Seed"
+    - "Series A"
+    - "Series B"
+
+  # Roles you typically sell to (primary = decision maker, secondary = champion)
+  target_roles:
+    primary: "CTO"
+    secondary:
+      - "VP Engineering"
+      - "Head of Product"
+      - "Co-Founder"
+
+  geographies:
+    - "US"
+    - "Europe"
+    - "Remote-first"
+
+  # Hard disqualifiers — skip immediately if any apply
+  disqualifiers:
+    - "Direct competitor"
+    - "Enterprise (>5000 employees) — wrong sales motion"
+    - "Consumer app (B2C)"
+    - "Non-tech company"
+
+  deal_target:
+    min_acv: 5000    # USD / year
+    max_acv: 60000
+
+# ── Scoring weights (must sum to 1.0) ───────────────────────────────────────
+scoring_weights:
+  icp_fit: 0.30
+  timing_signals: 0.25
+  deal_potential: 0.20
+  contact_quality: 0.15
+  red_flags: 0.10   # negative adjustment
+
+# ── Outreach preferences ─────────────────────────────────────────────────────
+outreach:
+  sender_name: "Your Name"
+  sender_title: "Your Title"
+  tone: "conversational"   # conversational | formal | direct
+  max_words: 120
+  cta: "15-minute call"
+  avoid:
+    - "Exclamation marks"
+    - "Generic openers like 'Hope this finds you well'"
+    - "Em dashes"
+    - "Listing product features"
+
+# ── Your narrative ───────────────────────────────────────────────────────────
+# Context that helps Claude personalise evaluations and outreach.
+# Write in first person as if briefing a sales rep.
+narrative: |
+  I'm [Name], [title] at [company]. We built [product] after seeing [pain] repeatedly.
+  Our customers are typically [persona] at [company type] who [situation].
+  I want to talk to people who are [buying signal / timing indicator].
+  I don't want to waste time on [anti-persona].

@@ -1,0 +1,51 @@
+# Canonical lead statuses for data/leads.md
+# Source of truth — do not add ad-hoc statuses in the tracker
+
+states:
+  Evaluated:
+    description: Research done, pending outreach decision
+    next: [Outreach Sent, Disqualified, SKIP]
+
+  Outreach Sent:
+    description: Initial message sent
+    next: [Replied, Follow-up 2, Follow-up 3, Ghosted]
+
+  Follow-up 2:
+    description: Second touch sent
+    next: [Replied, Follow-up 3, Ghosted]
+
+  Follow-up 3:
+    description: Third touch (breakup) sent
+    next: [Replied, Ghosted]
+
+  Replied:
+    description: Prospect responded to outreach
+    next: [Meeting, Disqualified]
+
+  Meeting:
+    description: Call or demo scheduled
+    next: [Qualified, Disqualified]
+
+  Qualified:
+    description: Confirmed fit, in active sales process
+    next: [Closed Won, Closed Lost]
+
+  Closed Won:
+    description: Deal closed successfully
+    next: []
+
+  Closed Lost:
+    description: Deal lost — document reason in notes
+    next: []
+
+  Ghosted:
+    description: No response after full sequence
+    next: [Outreach Sent]
+
+  Disqualified:
+    description: Does not fit ICP or wrong timing
+    next: []
+
+  SKIP:
+    description: Not worth pursuing — below score threshold or hard blocker
+    next: []

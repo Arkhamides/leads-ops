@@ -1,0 +1,12 @@
+# config/keys.yml — API keys for optional enrichment sources
+# Copy this file to keys.yml and fill in your keys.
+# keys.yml is gitignored — NEVER commit real API keys.
+
+# ── Firecrawl — website enrichment ───────────────────────────────────────────
+# Used in: evaluate, research modes
+# What it does: scrapes company websites and returns clean markdown
+#   instead of raw HTML — much easier for Claude to parse
+# Free tier: 500 one-time credits (no expiry, no credit card)
+# Sign up: https://firecrawl.dev
+# Self-hostable: https://github.com/mendableai/firecrawl (AGPL)
+firecrawl_api_key: ""
