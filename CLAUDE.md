@@ -12,11 +12,18 @@ Built to mirror [career-ops](https://github.com/santifer/career-ops): same CLI-f
 
 ## Data Contract (CRITICAL)
 
-**User Layer (NEVER auto-updated, YOUR data goes here):**
-- `config/profile.yml` — ICP criteria, product description, scoring weights, outreach prefs
-- `modes/_profile.md` — scoring adjustments, archetypes, outreach lessons
-- `portals.yml` — discovery source configuration
-- `data/*`, `reports/*`, `output/*`
+**User Layer (gitignored — YOUR data, created from templates on first run):**
+
+| File | Template | Description |
+|------|----------|-------------|
+| `config/profile.yml` | `config/profile.example.yml` | ICP criteria, product description, scoring weights, outreach prefs |
+| `config/keys.yml` | `config/keys.example.yml` | API keys for optional enrichment sources |
+| `modes/_profile.md` | `modes/_profile.template.md` | Scoring adjustments, archetypes, outreach lessons |
+| `portals.yml` | `templates/portals.example.yml` | Discovery source configuration |
+| `data/leads.md` | `data/leads.example.md` | Lead tracker |
+| `data/pipeline.md` | `data/pipeline.example.md` | Prospect inbox |
+| `data/enrichments/` | — | Per-company enrichment research |
+| `reports/` | — | Evaluation reports |
 
 **System Layer (auto-updatable, DON'T put user data here):**
 - `modes/_shared.md`, all other modes
@@ -29,16 +36,19 @@ Built to mirror [career-ops](https://github.com/santifer/career-ops): same CLI-f
 ## First Run — Onboarding
 
 On the first message of each session, silently check:
-1. Does `config/profile.yml` exist (not just profile.example.yml)?
-2. Does `modes/_profile.md` exist (not just _profile.template.md)?
-3. Does `portals.yml` exist?
-4. Does `data/leads.md` exist?
+1. Does `config/profile.yml` exist (not just `config/profile.example.yml`)?
+2. Does `modes/_profile.md` exist (not just `modes/_profile.template.md`)?
+3. Does `portals.yml` exist (not just `templates/portals.example.yml`)?
+4. Does `data/leads.md` exist (not just `data/leads.example.md`)?
+5. Does `data/pipeline.md` exist (not just `data/pipeline.example.md`)?
 
 If `modes/_profile.md` is missing → silently copy from `modes/_profile.template.md`.
 
 **If ANY required file is missing, enter onboarding mode.** Do NOT run scans or evaluations until setup is complete.
 
 ### Step 1: Product
+Copy `config/profile.example.yml` → `config/profile.yml`.
+
 > "What do you sell? Give me a one-liner: what it is, who buys it, and the main pain it solves."
 
 Store under `product` in `config/profile.yml`.
@@ -60,7 +70,8 @@ Copy `templates/portals.example.yml` → `portals.yml`. Then:
 Update `icp_keywords` in `portals.yml`.
 
 ### Step 4: Tracker
-Create `data/leads.md` if missing (with the standard header from `data/leads.md` template).
+Copy `data/leads.example.md` → `data/leads.md`.
+Copy `data/pipeline.example.md` → `data/pipeline.md`.
 
 ### Step 5: Ready
 > "You're set up. You can now:

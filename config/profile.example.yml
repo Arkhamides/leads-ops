@@ -1,6 +1,6 @@
 # config/profile.yml — Your sales profile
 # Copy this file to profile.yml and fill in your details.
-# This is YOUR data layer — it will never be overwritten by system updates.
+# This file is YOURS. It will never be overwritten by system updates.
 
 # ── Your product / service ──────────────────────────────────────────────────
 product:

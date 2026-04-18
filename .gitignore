@@ -3,6 +3,22 @@ output/
 batch/tracker-additions/*.tsv
 .env
 *.local
+package-lock.json
+
+# User config and customization (never auto-updated)
 config/keys.yml
 config/profile.yml
-package-lock.json
+portals.yml
+modes/_profile.md
+
+# Personal data (user fills these)
+data/enrichments/*
+data/leads.md
+data/pipeline.md
+data/scan-history.tsv
+reports/*.md
+output/*
+batch/logs/*
+
+# Scans
+scan-history.tsv

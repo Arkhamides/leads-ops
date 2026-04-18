@@ -1,4 +1,5 @@
 # _profile.md — Your ICP Customisation Layer
+# Copy this file to _profile.md to get started.
 # This file is YOURS. It will never be overwritten by system updates.
 # Edit freely. Store all personal scoring preferences and ICP details here.
 

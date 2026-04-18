@@ -1,5 +1,6 @@
 # portals.yml — Discovery source configuration for leads-ops
 # Copy this file to portals.yml and customise for your ICP.
+# This file is YOURS. It will never be overwritten by system updates.
 # Sources run in the order listed — put your highest-signal sources first.
 
 # Keywords used to filter results across all sources.

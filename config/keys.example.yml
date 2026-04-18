@@ -1,5 +1,6 @@
 # config/keys.yml — API keys for optional enrichment sources
 # Copy this file to keys.yml and fill in your keys.
+# This file is YOURS. It will never be overwritten by system updates.
 # keys.yml is gitignored — NEVER commit real API keys.
 
 # ── Firecrawl — website enrichment ───────────────────────────────────────────
