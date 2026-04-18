@@ -2,8 +2,16 @@
 # Source of truth — do not add ad-hoc statuses in the tracker
 
 states:
+  Quick Evaluated:
+    description: Preliminary score based on public info — is this ICP-aligned?
+    next: [Enriching, Disqualified, SKIP]
+
+  Enriching:
+    description: Find decision-maker, email, phone, company details
+    next: [Evaluated, Disqualified, SKIP]
+
   Evaluated:
-    description: Research done, pending outreach decision
+    description: Final score + enriched data — ready for outreach
     next: [Outreach Sent, Disqualified, SKIP]
 
   Outreach Sent:
